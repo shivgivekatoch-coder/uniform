@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Air Cadets Uniform Guide</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f6;
+      padding: 20px;
+    }
+    h1 {
+      color: #002b55;
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 16px;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 12px;
+      border-left: 6px solid #002b55;
+    }
+    .item {
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 6px;
+      background: #f9fafb;
+    }
+    .item strong {
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>✈️ Air Cadets Uniform Helper</h1>
+
+<input id="uniformInput" placeholder="Enter C1, C2, C3A, C5, C5C">
+<button onclick="showUniform()">Show Uniform</button>
+
+<div id="output"></div>
+
+<script>
+const uniforms = {
+  C1: {
+    title: "Ceremonial Dress (C1)",
+    when: "CO parades, ACR, formal ceremonies.",
+    items: [
+      ["🧢 Wedge Cap", "Badge centered, clean, worn level."],
+      ["🧥 Tunic", "Dry cleaned, lint free, buttons polished."],
+      ["👔 Shirt & Tie", "Ironed, tight knot, centered."],
+      ["👖 Pants", "Sharp crease, pressed."],
+      ["🥾 Boots", "High gloss polish, no dust."]
+    ]
+  },
+  C2: {
+    title: "Mess Dress (C2)",
+    when: "Cadet mess dinner.",
+    items: [
+      ["🎖️ Mess Jacket", "Clean, fitted, no lint."],
+      ["👔 White Shirt", "Crisp and ironed."],
+      ["🎀 Bow Tie", "Centered and neat."],
+      ["👞 Shoes", "Highly polished."]
+    ]
+  },
+  C3A: {
+    title: "Summer Blue Service Dress (C3A)",
+    when: "Regular training nights (summer).",
+    items: [
+      ["👕 Short Sleeve Shirt", "Top button open, ironed."],
+      ["👖 Pants", "Pressed with crease."],
+      ["🧢 Wedge Cap", "Clean and level."],
+      ["🥾 Boots", "Polished and clean."]
+    ]
+  },
+  C5: {
+    title: "Field Training Uniform (C5)",
+    when: "Field training and routine activities.",
+    items: [
+      ["🪖 FTU Shirt", "Clean, sleeves as ordered."],
+      ["👖 FTU Pants", "Serviceable, clean."],
+      ["🥾 Boots", "Tied properly, clean."],
+      ["🧥 Jacket", "Weather appropriate."]
+    ]
+  },
+  C5C: {
+    title: "Summer Camp Service Dress (C5C)",
+    when: "Cadet summer camps.",
+    items: [
+      ["👕 Service Shirt", "Clean and ironed."],
+      ["👖 Pants", "Pressed."],
+      ["🥾 Boots", "Serviceable and clean."]
+    ]
+  }
+};
+
+function showUniform() {
+  const type = document.getElementById("uniformInput").value.toUpperCase();
+  const out = document.getElementById("output");
+  out.innerHTML = "";
+
+  if (!uniforms[type]) {
+    out.innerHTML = "<p>❌ Uniform not found.</p>";
+    return;
+  }
+
+  const u = uniforms[type];
+  let html = `<div class="card"><h2>${u.title}</h2><p><strong>When worn:</strong> ${u.when}</p></div>`;
+
+  u.items.forEach(i => {
+    html += `
+      <div class="item">
+        <strong>${i[0]}</strong><br>
+        ${i[1]}
+      </div>
+    `;
+  });
+
+  out.innerHTML = html;
+}
+</script>
+
+</body>
+</html>
